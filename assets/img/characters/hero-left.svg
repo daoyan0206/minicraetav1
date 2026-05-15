@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280" width="200" height="280" fill="none">
+  <!-- StarBuilder · a®ôÉ + ‡ •àÌo	 -->
+  <g>
+    <!-- ‡  -->
+    <path d="M58 64 L76 42 L100 60 L124 42 L142 64 L142 76 L58 76 Z" fill="#ffb43c" stroke="#1a1a20" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="76" cy="44" r="5" fill="#ff4d6d" stroke="#1a1a20" stroke-width="2"/>
+    <circle cx="100" cy="38" r="5" fill="#74e8d9" stroke="#1a1a20" stroke-width="2"/>
+    <circle cx="124" cy="44" r="5" fill="#4ec3ff" stroke="#1a1a20" stroke-width="2"/>
+
+    <!-- 4è -->
+    <ellipse cx="100" cy="120" rx="58" ry="52" fill="#c9844b" stroke="#1a1a20" stroke-width="3"/>
+    <!-- 35 -->
+    <ellipse cx="58"  cy="88"  rx="10" ry="8" fill="#a86934" stroke="#1a1a20" stroke-width="3"/>
+    <ellipse cx="142" cy="88"  rx="10" ry="8" fill="#a86934" stroke="#1a1a20" stroke-width="3"/>
+    <!-- <[ -->
+    <circle cx="80"  cy="118" r="6" fill="#1a1a20"/>
+    <circle cx="120" cy="118" r="6" fill="#1a1a20"/>
+    <circle cx="82"  cy="115" r="2" fill="#fff"/>
+    <circle cx="122" cy="115" r="2" fill="#fff"/>
+    <!-- ;4 -->
+    <ellipse cx="100" cy="142" rx="14" ry="10" fill="#8e5a2d" stroke="#1a1a20" stroke-width="2.5"/>
+    <circle  cx="95"  cy="140" r="2.5" fill="#1a1a20"/>
+    <circle  cx="105" cy="140" r="2.5" fill="#1a1a20"/>
+    <!-- n¢ -->
+    <ellipse cx="64"  cy="138" rx="9" ry="5" fill="#ff9a8a" opacity="0.7"/>
+    <ellipse cx="136" cy="138" rx="9" ry="5" fill="#ff9a8a" opacity="0.7"/>
+
+    <!-- «S -->
+    <ellipse cx="100" cy="220" rx="60" ry="50" fill="#c9844b" stroke="#1a1a20" stroke-width="3"/>
+    <!-- š® -->
+    <ellipse cx="100" cy="232" rx="38" ry="32" fill="#f6c187"/>
+    <!--  -->
+    <ellipse cx="74"  cy="268" rx="14" ry="8" fill="#8e5a2d" stroke="#1a1a20" stroke-width="3"/>
+    <ellipse cx="126" cy="268" rx="14" ry="8" fill="#8e5a2d" stroke="#1a1a20" stroke-width="3"/>
+  </g>
+</svg>

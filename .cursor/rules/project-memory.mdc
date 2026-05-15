@@ -1,0 +1,180 @@
+---
+description: CREATA / MiniCreata 项目长期记忆（架构 / 设计 Token / 路由 / PRD 映射 / 约定 / 后续 TODO）。任何会话首次接到本项目任务时优先以本规则为准，不必再读 README。
+alwaysApply: true
+---
+
+# CREATA / MiniCreata · Alpha Demo 项目记忆
+
+> 这是 **唯一权威的项目上下文摘要**。后续任何 Cursor 会话/Agent **直接读本文件即可**，不需要再让用户重述、不需要把 `README.md` 内容塞进 prompt。
+> 如果发现本文件与代码不一致，**以代码为准**，并同步更新本文件（不要默默忽略）。
+> 工程位置：`F:\minicreatav1`（Windows / PowerShell）。
+
+---
+
+## 1. 项目身份
+
+- **名称**：CREATA / MiniCreata · Alpha Demo
+- **形态**：纯静态 SPA（HTML + CSS + 原生 ES Module JS），**无构建步骤**、**无外部网络请求**。
+- **来源 PRD**：`../wangjiawei/plugins/product-manager/prds/magnolia-app-demo-prd-v1.1.md`（相对于 `F:\minicreatav1`，即 `F:\wangjiawei\plugins\product-manager\prds\magnolia-app-demo-prd-v1.1.md`）。
+- **视觉风格 v2**：亮色温暖卡通风 — 米白底 + 暖橙渐变 Hero + 薄荷青蓝主 CTA + 黑底白字药丸 + 大圆角 + 软阴影 + 粗黑无衬线字体。
+- **目标设备**：移动端 390×844；桌面端自动渲染为居中的"手机外壳"。
+
+---
+
+## 2. 工程结构（已与磁盘核对）
+
+```
+F:\minicreatav1
+├─ index.html              # SPA 入口：phone-frame / status-bar / app-root / tabbar / toast / modal-root
+├─ README.md               # 给人看的版本；记忆请以本文件为准
+├─ .cursor/rules/project-memory.mdc   # ← 本文件
+└─ assets
+   ├─ css
+   │  ├─ theme.css         # 设计 Token / 全局布局 / Tabbar / Toast / Modal
+   │  ├─ components.css    # 按钮 / 表单 / 卡片 / 列表 / Pill / Switch / Tabs / Skeleton
+   │  └─ views.css         # 各页面具体布局
+   ├─ js
+   │  ├─ app.js            # 主入口；路由注册 + Tabbar + Create Sheet + 状态栏时钟
+   │  ├─ router.js         # 极简 hash router，支持 `:param`，含 teardown 回调
+   │  ├─ state.js          # 全局状态（独立模块，避免视图与 app.js 循环依赖）
+   │  ├─ data.js           # mock 数据 + localStorage 持久化（loadState / saveState）
+   │  ├─ dom.js            # $ / $$ / el / toast / modal / fmtNum / vibrate
+   │  ├─ review-mode.js    # 验收标注模式（独立 IIFE，可整行删除而不影响业务）
+   │  └─ views
+   │     ├─ auth.js        # splash / login / register / reset
+   │     ├─ home.js        # 首页
+   │     ├─ avatar.js      # 形象设计
+   │     ├─ work.js        # 作品/游戏详情
+   │     ├─ friends.js     # 好友列表 / IM / 资料卡 / 添加好友（合并在同一文件）
+   │     └─ me.js          # 个人中心 / 设置
+   └─ img
+      ├─ characters/   # Hero 三角色 SVG（卡皮巴拉皇冠 / 白衣长发 / 黑斗笠兔子）
+      ├─ covers/       # 游戏封面 SVG
+      ├─ avatars/      # 列表用小头像 SVG
+      └─ icons/        # 图标
+```
+
+### 模块职责（关键约束）
+
+| 模块 | 职责 | 重要约束 |
+|---|---|---|
+| `app.js` | 注册路由、绑定 Tabbar、Create Sheet、状态栏时钟 | 通过 `guard(fn)` 实现未登录跳 `#/login` |
+| `router.js` | 极简 hash router；`register(path, handler)` 支持 `:param`；handler 可返回 teardown | 默认 fallback 到 `#/home`；首次无 hash → `#/splash` |
+| `state.js` | 仅做 `state = loadState()` + `save()`；**禁止**在视图中直接 import `data.js` 改持久化逻辑 | 避免循环依赖（视图 → state.js → data.js） |
+| `data.js` | mock 数据 + localStorage；未来接真实 API 时替换内部实现、**保留同名 export** | |
+| `dom.js` | DOM 工具；`el(tag, attrs, ...children)` 支持 `class/html/dataset/on*` | 业务里**不要**直接 `innerHTML` 拼字符串，统一用 `el(...)` |
+| `review-mode.js` | URL `?review=1` 开 / `?review=0` 关；批注存 localStorage，可导出 JSON/MD/PNG | 与业务完全隔离，删除 `index.html` 里这行 `<script>` 即彻底移除 |
+
+---
+
+## 3. 路由表（与 `app.js` 核对一致）
+
+| 路由 | 渲染函数 | 鉴权 | 说明 |
+|---|---|---|---|
+| `#/splash` | `renderSplash` | 否 | 1.6s logo 浮动 + 渐变 + 进度条 |
+| `#/login` | `renderLogin` | 否 | 账号 + 密码 + 协议勾选 + 显隐 + 校验 |
+| `#/register` | `renderRegister` | 否 | 手机号 + 6 位验证码（60s 倒计时） + 密码 |
+| `#/reset` | `renderReset` | 否 | 简化版重置流 |
+| `#/home` | `renderHome` | ✅ | Avatar 舞台 + 数据卡 + 快捷入口 + Banner + 热门作品流 |
+| `#/avatar` | `renderAvatar` | ✅ | 发型/服装/鞋履/配饰 4 类 SKU；锁定提示；随机；保存 |
+| `#/work/:id` | `renderWork` | ✅ | Hero 封面 + 元数据 + 介绍 + 点赞 + Play |
+| `#/friends` | `renderFriends` | ✅ | 在线条 + 实时搜索 + 未读徽标 + 在线状态点 |
+| `#/im/:uid` | `renderIM` | ✅ | 自适应消息泡 + 自动回复机器人 + 时间戳 |
+| `#/profile/:uid` | `renderProfile` | ✅ | Hero + 数据 + 发消息/邀请 PLAY + 作品流 |
+| `#/add-friend` | `renderAddFriend` | ✅ | 我的二维码 + 搜索 + 推荐 |
+| `#/me` | `renderMe` | ✅ | 用户卡 + 4 项数据 + 入口列表 + 我的作品 |
+| `#/settings` | `renderSettings` | ✅ | 通知/隐私开关 + 关于 + 退出二次确认 |
+| `#/create` | （Sheet 拦截） | ✅ | Tabbar 中央 `+`，弹 Bottom Sheet（新建场景/小游戏/上传/复刻/AI/组队），不真切路由 |
+
+底部 Tabbar：5 项（首页 / 形象 / **创作 +** / 好友 / 我的），中间 `+` 在 `app.js#bindTabbar` 拦截并打开 Sheet。
+
+---
+
+## 4. v2 设计 Token（权威值）
+
+| 角色 | 值 |
+|---|---|
+| 全局背景 `--bg` | `#f4f1ec`（米白） |
+| 卡片白 `--surface` | `#ffffff` + 1px `rgba(0,0,0,0.08)` border |
+| 主文本 `--text` | `#111114` |
+| 副文本 `--text-muted` | `#6e6e78` |
+| **主 CTA 渐变** | `linear-gradient(120deg, #74e8d9 0%, #4ec3ff 100%)`（薄荷青→蓝） |
+| **Hero 暖橙渐变** | `linear-gradient(180deg, #ffe1bd → #f6c187 → #e89e58)` |
+| Limited Event | `linear-gradient(120deg, #ff9a3c → #ff7a3c)` |
+| Pill 主色 | 黑底 `#1a1a20` + 白字 |
+| 圆角阶梯 | xs 8 / sm 12 / md 16 / lg 22 / xl 28 / 2xl 34 / pill 999 |
+| 阴影层级 | `shadow-1` 软（卡片）/ `shadow-2` 中（Hero）/ `shadow-cta` 青色光 |
+| 缓动 | `cubic-bezier(.2, .8, .2, 1)` |
+| 字体 | Inter 400/500/600/700/800/900 + Space Grotesk 500/600/700 |
+| `theme-color` | `#f4f1ec` |
+
+**修改 Token 时**：先改 `assets/css/theme.css` 的 `:root`，不要在 `components.css` / `views.css` 里硬编码颜色。
+
+---
+
+## 5. 与 PRD v1.1 章节映射
+
+| PRD 章节 | 已落地实现 |
+|---|---|
+| §6.1 启动 & 登录 | `splash → login/register`；协议勾选、密码校验、60s 验证码倒计时 |
+| §6.2 形象展示与定制 | `#/avatar` 4 类 SKU + 重置 + 保存 + 锁定 toast |
+| §6.3 形象组队（轻量） | 好友资料卡内"邀请 PLAY"按钮入口（UI 就绪） |
+| §6.4 内容浏览与 PLAY | 首页推荐流 + `#/work/:id` Play 按钮 |
+| §6.5 好友 & IM | 列表 / 搜索 / 未读 / 对话 / 自动回复机器人 |
+| §6.6 个人中心 & 作品 | `#/me` 用户卡 + 4 数据 + 我的作品网格 + 入口 |
+| §7.2 底部导航 | 5 项（首页/形象/创作+/好友/我的），中央 + 弹 Sheet |
+| §13 非功能性需求 | 本地 mock 无外部网络；表单含错误态；`aria-live` / `aria-label` |
+
+---
+
+## 6. 开发约定（硬性）
+
+1. **纯静态 + ES Module**：不能用 `file://` 双击打开（CORS）。本地预览只允许：
+   - `python -m http.server 5180`
+   - `npx --yes serve F:\minicreatav1 -l 5180`
+   - VS Code Live Server
+2. **不引入构建工具 / npm 依赖**（除非用户明确要求）。当前没有 `package.json`、没有 `node_modules`。
+3. **不联外网**：所有数据走 `data.js` mock + localStorage。不要新增 `fetch` 远端 URL（占位除外）。
+4. **DOM 创建统一用 `dom.js#el(...)`**，不要 `innerHTML` 字符串拼接业务结构。
+5. **状态写入** 必须经 `state.js#save()`，不要在视图里直接读写 localStorage。
+6. **路由跳转** 统一用 `router.js#go("#/xxx")`，不要直接 `location.hash =`。
+7. **新增视图** 的步骤：
+   - 在 `assets/js/views/` 加文件 → export `renderXxx(ctx)`
+   - 在 `app.js` `register(...)` 注册（默认套 `guard`）
+   - 在 `assets/css/views.css` 加该页面样式
+   - 复用 `components.css` 的 .btn / .card / .pill 等基元，**不要**为每页造新基元
+8. **图片资源**：SVG 优先（已有 characters/covers/avatars/icons 分类），命名小写短横线。
+9. **平台**：Windows + PowerShell；Shell 命令使用 PowerShell 语法（`ls` 而非 `ls -la`）。
+10. **响应语言**：始终中文（简体）回复用户。
+
+---
+
+## 7. 已知细节 / 易踩点
+
+- `index.html` 同时引入了两个脚本：业务 `assets/js/app.js`（ESM）+ 验收 `assets/js/review-mode.js`（IIFE，defer）。修改时不要误删 review-mode。
+- `app.js` 里有 `import { state, save } from "./state.js"` 并 `export { state, save }`——视图模块应从 `state.js` 直接 import，**不要**绕道 `app.js`，否则会循环依赖。
+- `#/create` 路由有特殊处理：进入后 `history.replaceState` 回 `#/home` 再渲染 Home，同时弹 Sheet；hashchange 时会自动关闭 Sheet。
+- `router.js` handler 可以 `return` 一个函数作为 teardown（在下次路由切换时被调用，用于清定时器/解绑事件）。
+- `dom.js#el` 的 `on*` 属性是 `addEventListener` 风格，事件名小写（`onClick` → `click`，`onInput` → `input`）。
+- 验收模式：URL `?review=1` 强开、`?review=0` 完全不加载（生产可用），其它情况按 localStorage 上次状态。
+
+---
+
+## 8. 后续可扩展点（TODO Backlog）
+
+- [ ] 接入真实 API：替换 `data.js` 内部实现为 `fetch`，保留同名 export。
+- [ ] PWA 离线缓存：增加 `manifest.json` + Service Worker。
+- [ ] 单元测试：引入 Vitest 覆盖 `router.js`、`data.js`。
+- [ ] 主题切换：`:root` token 已抽离，可加 `data-theme="light|dark"` 派生主题。
+- [ ] 形象组队 §6.3 的实际多人逻辑（当前只有 UI 入口）。
+- [ ] Create Sheet 的"新建场景 / 小游戏 / 上传 / AI 生成"目前是 toast 占位，待接入真实创作器。
+
+---
+
+## 9. 给未来会话/Agent 的指示
+
+- ✅ **直接读本文件**就能开始任务，不需要再读 `README.md` 一遍。
+- ✅ 修改任何与 § 2 / § 3 / § 4 不一致的内容时，**同步更新本文件**对应章节。
+- ✅ 用户偏好中文简体回复。
+- ❌ 不要在 chat 里大段复述本文件已有的内容，直接动手即可。
+- ❌ 不要新增 npm 依赖 / 构建工具 / 远程网络请求 / file:// 启动方式，除非用户明确要求。

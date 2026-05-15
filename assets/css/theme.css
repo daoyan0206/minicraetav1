@@ -1,0 +1,302 @@
+/* =========================================================
+   CREATA · Theme v2  （对齐参考图：亮色温暖卡通风）
+   关键决策：
+   - 整体亮色米白背景，不再用暗色
+   - Hero 顶部用温暖橙黄渐变，作为节日/Avatar 群的舞台
+   - 主 CTA 用薄荷青→天蓝渐变（参考图 Play 按钮、Tabbar 中央 +）
+   - 卡片：纯白大圆角 22px，软阴影
+   - 标签 pill：黑底白字药丸
+   - 字体：粗黑无衬线
+   ========================================================= */
+
+:root {
+  /* ===== Surfaces ===== */
+  --bg:           #f4f1ec;     /* 全局米白底 */
+  --bg-warm:      #f1e2c8;     /* Hero 浅暖底 */
+  --surface:      #ffffff;     /* 卡片白 */
+  --surface-2:    #f7f5f0;     /* 浅灰白 */
+  --surface-dim:  rgba(0,0,0,0.04);
+
+  /* ===== Text ===== */
+  --text:         #111114;
+  --text-2:       #2a2a30;
+  --text-muted:   #6e6e78;
+  --text-dim:     #a4a4ae;
+  --text-inv:     #ffffff;
+
+  /* ===== Borders ===== */
+  --border:       rgba(0,0,0,0.08);
+  --border-2:     rgba(0,0,0,0.12);
+
+  /* ===== Brand / Accents ===== */
+  --mint:         #74e8d9;
+  --mint-2:       #4ec3ff;
+  --grad-cta:     linear-gradient(120deg, #74e8d9 0%, #4ec3ff 100%);
+
+  --warm-1:       #ffd9a8;     /* Hero 暖底起点 */
+  --warm-2:       #f7c187;     /* Hero 暖底过渡 */
+  --warm-3:       #efa566;     /* Hero 暖底深色端 */
+  --grad-hero:    linear-gradient(180deg, #ffe1bd 0%, #f6c187 50%, #e89e58 100%);
+  --grad-event:   linear-gradient(120deg, #ff9a3c 0%, #ff7a3c 100%); /* Limited Event 黄橙 */
+
+  --pill-dark:    #1a1a20;
+  --pill-text:    #ffffff;
+
+  --warn:         #f7b500;
+  --danger:       #ff5b6e;
+  --success:      #34c997;
+
+  /* ===== Radius ===== */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+  --r-2xl: 34px;
+  --r-pill: 999px;
+
+  /* ===== Shadow ===== */
+  --shadow-1: 0 2px 6px rgba(0,0,0,0.05);
+  --shadow-2: 0 8px 22px rgba(0,0,0,0.08);
+  --shadow-3: 0 18px 40px rgba(0,0,0,0.12);
+  --shadow-cta: 0 8px 22px rgba(78,195,255,0.4);
+
+  /* ===== Misc ===== */
+  --tabbar-h:     86px;
+  --statusbar-h:  28px;
+  --safe-bottom:  env(safe-area-inset-bottom, 12px);
+  --easing:       cubic-bezier(.2,.8,.2,1);
+
+  /* ===== Legacy alias（保持旧视图代码可用）===== */
+  --bg-1:           var(--bg);
+  --bg-2:           var(--surface-2);
+  --surface-strong: var(--surface);
+  --surface-hi:     var(--surface-2);
+  --border-hi:      var(--border-2);
+  --text-soft:      var(--text-2);
+  --primary:        var(--mint-2);
+  --accent:         var(--mint-2);
+  --grad-warn:      linear-gradient(120deg, #ffd24a, var(--warn));
+  --grad-card:      linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0));
+  --shadow-soft:    var(--shadow-2);
+
+  /* ===== Section bands（Me 页分区底色，呼应 Hero 暖色） ===== */
+  --surface-warm:   #fff1d6;   /* 奶油米黄：数据条底 */
+  --surface-mint:   #e6f7f2;   /* 淡薄荷青：我的作品底 */
+  --surface-cool:   #eaf0f8;   /* 淡蓝灰：入口列表底 */
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; margin: 0; padding: 0; }
+html { background: #ddd8d0; }
+body {
+  font-family: 'Inter', 'Space Grotesk', -apple-system, BlinkMacSystemFont,
+               'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: var(--text);
+  background: #ddd8d0;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100dvh;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Phone Frame：桌面端模拟手机外壳，移动端全屏 ===== */
+.phone-frame {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  height: 100dvh;
+  background: var(--bg);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  isolation: isolate;
+}
+@media (min-width: 520px) {
+  body { padding: 26px 0; }
+  .phone-frame {
+    height: min(900px, 100dvh - 52px);
+    border-radius: 46px;
+    border: 11px solid #1a1a1f;
+    box-shadow:
+      0 30px 90px rgba(0,0,0,0.35),
+      inset 0 0 0 1px rgba(255,255,255,0.08);
+  }
+}
+
+/* ===== Status Bar （隐藏式，参考图里看不到 iOS 时间条；用 CREATA 标题代替） ===== */
+.status-bar {
+  display: none;
+}
+
+/* ===== App Root ===== */
+.app-root {
+  flex: 1 1 auto;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 8px);
+  background: var(--bg);
+}
+.app-root::-webkit-scrollbar { display: none; }
+.app-root.no-tabbar { padding-bottom: 0; }
+
+.view {
+  animation: viewIn .42s var(--easing) both;
+  min-height: 100%;
+}
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ===== Tabbar（白底 + 卡片化图标 + 中央凸起 CTA） ===== */
+.tabbar {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: calc(var(--tabbar-h) + var(--safe-bottom));
+  padding: 6px 10px var(--safe-bottom);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr 1fr 1fr;
+  align-items: center;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid var(--border);
+  z-index: 10;
+}
+.tabbar.hidden { display: none; }
+
+.tabbar .tab {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 4px;
+  height: 100%;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 11px;
+  position: relative;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.tabbar .tab b {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  line-height: 1;
+  color: var(--text);
+  transition: color .25s var(--easing);
+}
+
+/* 方框描边的图标卡片 */
+.tabbar .tab .ico-box {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 2px solid var(--text);
+  background: #fff;
+  display: grid; place-items: center;
+  transition: transform .25s var(--easing), border-color .25s var(--easing), background .25s var(--easing);
+}
+.tabbar .tab .ico-svg {
+  width: 22px; height: 22px;
+  stroke: var(--text);
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke .25s var(--easing);
+}
+
+/* 高亮态：图标卡片描边 + 标签 走 mint-2 主色 */
+.tabbar .tab.active .ico-box {
+  border-color: var(--mint-2);
+  transform: translateY(-2px);
+}
+.tabbar .tab.active .ico-svg { stroke: var(--mint-2); }
+.tabbar .tab.active b        { color: var(--mint-2); }
+.tabbar .tab.active::after   { display: none; }
+
+/* 中央凸起的「+」CTA */
+.tabbar .tab-create {
+  align-self: end;
+  padding-bottom: 6px;
+}
+.tabbar .tab-create .plus {
+  width: 58px; height: 58px; border-radius: 50%;
+  background: var(--grad-cta);
+  display: grid; place-items: center;
+  box-shadow:
+    0 10px 26px rgba(78,195,255,0.45),
+    0 0 0 6px #fff,
+    0 0 0 7px var(--border);
+  transform: translateY(-18px);
+  transition: transform .3s var(--easing);
+  border: 0; cursor: pointer;
+}
+.tabbar .tab-create .plus svg {
+  width: 26px; height: 26px;
+  stroke: #fff;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.tabbar .tab-create:active .plus { transform: translateY(-18px) scale(0.94); }
+.tabbar .tab-create::after { display: none; }
+
+/* ===== 图片全局兜底：加载失败时呈现柔和灰底 + alt 文字，杜绝 broken-image 红叉 ===== */
+img {
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.2;
+  object-fit: cover;
+}
+img[alt]:not([src])::before,
+img[alt]::after {
+  /* 浏览器默认就会显示 alt 文字，这里仅做色彩兜底 */
+}
+
+/* ===== Toast ===== */
+.toast {
+  position: absolute; left: 50%; bottom: calc(var(--tabbar-h) + 36px);
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(20,20,28,0.95);
+  color: #fff;
+  padding: 10px 18px; border-radius: var(--r-pill);
+  font-size: 13px; font-weight: 500;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s var(--easing), transform .3s var(--easing);
+  z-index: 100;
+  max-width: 80%; text-align: center;
+  box-shadow: var(--shadow-2);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ===== Modal ===== */
+.modal-root {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(6px);
+  display: grid; place-items: center;
+  z-index: 200; padding: 24px;
+}
+.modal-root.hidden { display: none; }
+.modal {
+  width: 100%; max-width: 340px;
+  background: #fff;
+  border-radius: var(--r-xl);
+  padding: 24px 22px 18px;
+  box-shadow: var(--shadow-3);
+  animation: viewIn .3s var(--easing);
+}
+.modal h3 { margin: 0 0 8px; font-size: 18px; font-weight: 800; color: var(--text); }
+.modal p  { margin: 0 0 18px; color: var(--text-muted); font-size: 14px; line-height: 1.55; }
+.modal .actions { display: flex; gap: 10px; }
+.modal .actions .btn { flex: 1; }
+
+.hidden { display: none !important; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280" width="200" height="280" fill="none">
+  <!-- You: white-robe long-hair hero (transparent bg) -->
+  <g transform="scale(0.8333 0.875)">
+    <!-- long hair sides -->
+    <path d="M68 110 Q56 200 70 280 L98 282 L98 130 Z" fill="#3a2e5c" stroke="#1a1a20" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M172 110 Q184 200 170 280 L142 282 L142 130 Z" fill="#3a2e5c" stroke="#1a1a20" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- face -->
+    <ellipse cx="120" cy="110" rx="48" ry="54" fill="#ffe1c4" stroke="#1a1a20" stroke-width="3"/>
+    <!-- bangs -->
+    <path d="M72 92 Q88 56 120 56 Q152 56 168 92 L160 104 Q140 86 120 86 Q100 86 80 104 Z" fill="#3a2e5c" stroke="#1a1a20" stroke-width="3" stroke-linejoin="round"/>
+    <!-- eyes -->
+    <ellipse cx="100" cy="118" rx="4" ry="6" fill="#1a1a20"/>
+    <ellipse cx="140" cy="118" rx="4" ry="6" fill="#1a1a20"/>
+    <circle cx="101" cy="115" r="1.5" fill="#fff"/>
+    <circle cx="141" cy="115" r="1.5" fill="#fff"/>
+    <!-- blush -->
+    <ellipse cx="86"  cy="134" rx="8" ry="4" fill="#ff9a8a" opacity="0.6"/>
+    <ellipse cx="154" cy="134" rx="8" ry="4" fill="#ff9a8a" opacity="0.6"/>
+    <!-- mouth -->
+    <path d="M114 140 Q120 146 126 140" stroke="#1a1a20" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+    <!-- neck -->
+    <rect x="110" y="158" width="20" height="14" fill="#ffd5b0" stroke="#1a1a20" stroke-width="2.5"/>
+
+    <!-- white robe -->
+    <path d="M70 178 Q120 168 170 178 L186 308 L54 308 Z" fill="#ffffff" stroke="#1a1a20" stroke-width="3" stroke-linejoin="round"/>
+    <!-- collar -->
+    <path d="M104 172 Q120 184 136 172" stroke="#1a1a20" stroke-width="2.5" fill="#ffd5b0"/>
+    <!-- belt -->
+    <rect x="70" y="230" width="100" height="10" fill="#74e8d9" stroke="#1a1a20" stroke-width="2.5"/>
+    <circle cx="120" cy="235" r="4" fill="#4ec3ff" stroke="#1a1a20" stroke-width="2"/>
+
+    <!-- sleeves -->
+    <ellipse cx="60"  cy="200" rx="14" ry="22" fill="#ffffff" stroke="#1a1a20" stroke-width="3"/>
+    <ellipse cx="180" cy="200" rx="14" ry="22" fill="#ffffff" stroke="#1a1a20" stroke-width="3"/>
+    <!-- hands -->
+    <circle cx="60"  cy="226" r="9" fill="#ffd5b0" stroke="#1a1a20" stroke-width="2.5"/>
+    <circle cx="180" cy="226" r="9" fill="#ffd5b0" stroke="#1a1a20" stroke-width="2.5"/>
+  </g>
+</svg>
